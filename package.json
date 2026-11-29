@@ -4,10 +4,10 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "dev": "cd frontend && vite",
+    "build": "cd frontend && tsc -b && vite build",
+    "test": "cd frontend && vitest run",
+    "test:watch": "cd frontend && vitest"
   },
   "dependencies": {
     "framer-motion": "^12.6.2",
