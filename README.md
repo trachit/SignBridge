@@ -1,5 +1,7 @@
 # SignBridge Model 1
 
+> **This checkout is the frontend-only implementation.** The ASL recognition API, JSL recognition API, and ML model files are not bundled in this repository. The Studio provides ASL status and JSL unavailability honestly until separate backend integration is supplied.
+
 > **Sign Language Recognition Platform** — Bridging communication barriers between deaf and hearing communities through computer vision and machine learning.
 
 [![Version](https://img.shields.io/badge/version-1.0.0--alpha-blue.svg)]()
@@ -35,6 +37,8 @@ This is the foundational release establishing the complete infrastructure for si
 | Camera access & permission handling | ✅ Complete |
 | MediaPipe hand landmark detection | ✅ Complete |
 | Real-time video feed with overlay | ✅ Complete |
+| ASL/JSL language selection | ✅ Complete |
+| JSL recognition availability state | ✅ Complete (honest unavailable state) |
 | Backend API with FastAPI | ✅ Complete |
 | Model status & health endpoints | ✅ Complete |
 | Translation history management | ✅ Complete |

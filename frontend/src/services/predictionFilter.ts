@@ -50,4 +50,11 @@ export class PredictionFilter {
   confirm(label: string): void {
     this.confirmedLabel = label;
   }
+
+  reset(): void {
+    this.candidate = null;
+    this.streak = 0;
+    this.noHandStreak = 0;
+    this.confirmedLabel = null;
+  }
 }

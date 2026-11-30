@@ -28,6 +28,16 @@ export interface HistoryItem {
   confidence: number | null;
   processing_ms: number | null;
   created_at: string;
+  sign_language?: SignLanguage;
 }
 
-export type HistoryCreate = Omit<HistoryItem, "id" | "created_at">;
+export type SignLanguage = "ASL" | "JSL";
+
+export interface RecognitionRequest {
+  image: string;
+  sign_language: SignLanguage;
+}
+
+export type HistoryCreate = Omit<HistoryItem, "id" | "created_at"> & {
+  sign_language: SignLanguage;
+};

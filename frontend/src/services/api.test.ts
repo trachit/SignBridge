@@ -30,4 +30,20 @@ describe("API service", () => {
     vi.stubGlobal("fetch", vi.fn(async () => { throw new TypeError("offline"); }));
     await expect(api.health()).rejects.toThrow(/cannot reach/i);
   });
+
+  it("includes the selected sign language in recognition requests", async () => {
+    const fetchMock = vi.fn(async (_input: RequestInfo | URL, _init?: RequestInit) => response({
+      status: "no_hand",
+      processing_ms: 12,
+      message: "No hand detected.",
+    }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await expect(api.predict("data:image/jpeg;base64,test", "JSL")).resolves.toMatchObject({ status: "no_hand" });
+    const init = fetchMock.mock.calls[0]?.[1] as RequestInit;
+    expect(JSON.parse(String(init.body))).toEqual({
+      image: "data:image/jpeg;base64,test",
+      sign_language: "JSL",
+    });
+  });
 });

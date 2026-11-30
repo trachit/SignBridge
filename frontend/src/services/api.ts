@@ -1,4 +1,4 @@
-import type { HealthResponse, HistoryCreate, HistoryItem, ModelStatus, Prediction } from "../types/api";
+import type { HealthResponse, HistoryCreate, HistoryItem, ModelStatus, Prediction, RecognitionRequest, SignLanguage } from "../types/api";
 
 const baseUrl = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8000").replace(/\/$/, "");
 type Guard<T> = (value: unknown) => value is T;
@@ -23,7 +23,8 @@ const isHistoryItem = (value: unknown): value is HistoryItem =>
   typeof value.created_at === "string" &&
   (typeof value.predicted_class === "string" || value.predicted_class === null) &&
   (typeof value.confidence === "number" || value.confidence === null) &&
-  (typeof value.processing_ms === "number" || value.processing_ms === null);
+  (typeof value.processing_ms === "number" || value.processing_ms === null) &&
+  (value.sign_language === undefined || value.sign_language === "ASL" || value.sign_language === "JSL");
 
 async function request<T>(path: string, guard: Guard<T>, init: RequestInit = {}): Promise<T> {
   const controller = new AbortController();
@@ -54,7 +55,10 @@ async function request<T>(path: string, guard: Guard<T>, init: RequestInit = {})
 export const api = {
   health: () => request("/api/health", isHealth),
   modelStatus: () => request("/api/model/status", isModelStatus),
-  predict: (image: string) => request("/api/predict", isPrediction, { method: "POST", body: JSON.stringify({ image }) }),
+  predict: (image: string, signLanguage: SignLanguage = "ASL") => {
+    const payload: RecognitionRequest = { image, sign_language: signLanguage };
+    return request("/api/predict", isPrediction, { method: "POST", body: JSON.stringify(payload) });
+  },
   history: () => request("/api/history", (value): value is HistoryItem[] => Array.isArray(value) && value.every(isHistoryItem)),
   saveHistory: (record: HistoryCreate) => request("/api/history", isHistoryItem, { method: "POST", body: JSON.stringify(record) }),
   clearHistory: () => request("/api/history", (value): value is undefined => value === undefined, { method: "DELETE" }),

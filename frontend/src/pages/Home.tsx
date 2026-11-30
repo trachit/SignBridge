@@ -15,7 +15,7 @@ export function Home() {
         <motion.div className="hero-copy" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .55 }}>
           <div className="eyebrow"><span className="eyebrow-dot" /> ACCESSIBILITY, BUILT WITH INTENTION</div>
           <h1>Communication<br />should feel <em>closer.</em></h1>
-          <p className="hero-lede">SignBridge explores how computer vision can support ASL fingerspelling—turning isolated handshapes into letters, with people always in control.</p>
+          <p className="hero-lede">SignBridge explores how computer vision can support ASL fingerspelling and prepare separate workflows for ASL and JSL—with people always in control.</p>
           <div className="hero-actions">
             <Link className="button button-primary" to="/studio">Explore the studio <ArrowRight size={17} /></Link>
             <a className="text-link" href="#how-it-works">See how it works <ArrowDown size={15} /></a>
